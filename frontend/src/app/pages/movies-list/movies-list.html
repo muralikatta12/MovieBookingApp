@@ -1,0 +1,19 @@
+<div class="container mt-4">
+	<div class="d-flex mb-3">
+		<input class="form-control me-2" placeholder="Search movies..." [(ngModel)]="searchText" />
+		<button class="btn btn-primary" (click)="search()">Search</button>
+	</div>
+
+	<div class="row">
+		<div class="col-md-4" *ngFor="let m of movies">
+			<div class="card mb-3">
+				<div class="card-body">
+					<h5 class="card-title">{{ m.movieName }}</h5>
+					<p class="card-text">Theatre: {{ m.theatreName }}</p>
+					<p class="card-text">Available: {{ m.availableTickets }} | Status: {{ m.status }}</p>
+					<a class="btn btn-sm btn-success" [routerLink]="['/book', m.movieName, m.theatreName]">Book Now</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

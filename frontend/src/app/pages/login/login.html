@@ -1,0 +1,28 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Welcome Back 👋</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+          <form (ngSubmit)="login()">
+            <div class="mb-3">
+              <label class="form-label">Login ID</label>
+              <input class="form-control" [(ngModel)]="loginId" name="loginId" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input class="form-control" type="password" [(ngModel)]="password" name="password" required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100" [disabled]="loading">{{ loading ? 'Logging in...' : 'Login' }}</button>
+          </form>
+          <hr />
+          <p class="text-center">Don't have an account? <a routerLink="/register">Register here</a></p>
+          <p class="text-center"><a routerLink="/">Forgot password?</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

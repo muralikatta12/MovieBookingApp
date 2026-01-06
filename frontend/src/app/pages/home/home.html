@@ -1,0 +1,22 @@
+<div class="container mt-5">
+  <div class="jumbotron mb-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 10px;">
+    <h1 class="display-4">🎬 MovieBookingApp</h1>
+    <p class="lead">Your gateway to booking amazing movies</p>
+  </div>
+
+  <h2 class="my-4">Now Showing</h2>
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let m of movies">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ m.movieName }}</h5>
+          <p class="card-text"><strong>Theatre:</strong> {{ m.theatreName }}</p>
+          <p class="card-text"><strong>Available:</strong> {{ m.availableTickets }} / {{ m.totalTickets }}</p>
+          <p class="card-text"><span class="badge" [ngClass]="m.status === 'SOLD OUT' ? 'bg-danger' : 'bg-success'">{{ m.status }}</span></p>
+          <a *ngIf="isLoggedIn" class="btn btn-sm btn-primary" [routerLink]="['/book', m.movieName, m.theatreName]">Book Now</a>
+          <a *ngIf="!isLoggedIn" class="btn btn-sm btn-primary" routerLink="/login">Login to Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Create an Account</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+          <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+          <form (ngSubmit)="register()">
+            <div class="mb-2">
+              <label class="form-label">First Name</label>
+              <input class="form-control form-control-sm" [(ngModel)]="form.firstName" name="firstName" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Last Name</label>
+              <input class="form-control form-control-sm" [(ngModel)]="form.lastName" name="lastName" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Email</label>
+              <input class="form-control form-control-sm" type="email" [(ngModel)]="form.email" name="email" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Login ID</label>
+              <input class="form-control form-control-sm" [(ngModel)]="form.loginId" name="loginId" required />
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Password</label>
+              <input class="form-control form-control-sm" type="password" [(ngModel)]="form.password" name="password" required />
+              <small class="text-muted">Min 6 characters, uppercase, lowercase, number</small>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Confirm Password</label>
+              <input class="form-control form-control-sm" type="password" [(ngModel)]="form.confirmPassword" name="confirmPassword" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Contact Number</label>
+              <input class="form-control form-control-sm" [(ngModel)]="form.contactNumber" name="contactNumber" required />
+            </div>
+            <button type="submit" class="btn btn-primary w-100" [disabled]="loading">{{ loading ? 'Registering...' : 'Register' }}</button>
+          </form>
+          <hr />
+          <p class="text-center">Already have an account? <a routerLink="/login">Login here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

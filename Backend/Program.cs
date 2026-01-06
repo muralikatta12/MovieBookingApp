@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+// using Microsoft.OpenApi.Models; (removed to avoid build issues with OpenApi assembly on this environment)
 
 // Swagger/OpenAPI types removed from direct using to avoid package namespace issues
 var builder = WebApplication.CreateBuilder(args);

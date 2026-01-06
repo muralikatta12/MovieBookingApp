@@ -1,0 +1,32 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { TicketService } from '../../services/ticket.service';
+
+@Component({
+  selector: 'app-my-tickets',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './my-tickets.html',
+  styleUrls: ['./my-tickets.css'],
+})
+export class MyTickets implements OnInit {
+  tickets: any[] = [];
+  loading = true;
+  error = '';
+
+  constructor(private ticketService: TicketService) {}
+
+  ngOnInit(): void {
+    this.ticketService.myTickets().subscribe(
+      t => {
+        this.tickets = t;
+        this.loading = false;
+      },
+      err => {
+        this.error = err.error?.message || 'Failed to load tickets';
+        this.loading = false;
+      }
+    );
+  }
+}

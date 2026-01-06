@@ -1,0 +1,26 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Select Your Seats - {{ movieName }} @ {{ theatreName }}</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+          <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+          <form (ngSubmit)="book()">
+            <div class="mb-3">
+              <label class="form-label">No. of Tickets</label>
+              <input class="form-control" type="number" [(ngModel)]="form.numberOfTickets" name="numberOfTickets" min="1" max="10" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Seat Numbers (comma-separated)</label>
+              <input class="form-control" [(ngModel)]="form.seatNumbers" name="seatNumbers" placeholder="e.g. A1,A2,A3" required />
+            </div>
+            <button type="submit" class="btn btn-success w-100" [disabled]="loading">{{ loading ? 'Booking...' : 'Confirm Booking' }}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

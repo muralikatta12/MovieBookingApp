@@ -1,0 +1,62 @@
+<div class="container mt-5">
+  <h2 class="mb-4">⚙️ Admin Dashboard</h2>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+  <div *ngIf="success" class="alert alert-success">{{ success }}</div>
+
+  <button class="btn btn-primary mb-3" (click)="showAddMovie = !showAddMovie">{{ showAddMovie ? 'Cancel' : 'Add New Movie' }}</button>
+  <button class="btn btn-info mb-3 ms-2" (click)="refreshAvailability()">Refresh Availability</button>
+
+  <div *ngIf="showAddMovie" class="card mb-4">
+    <div class="card-body">
+      <h5>Add New Movie</h5>
+      <form (ngSubmit)="addMovie()">
+        <div class="row">
+          <div class="col-md-6 mb-2">
+            <input class="form-control" [(ngModel)]="newMovie.movieName" name="movieName" placeholder="Movie Name" required />
+          </div>
+          <div class="col-md-6 mb-2">
+            <input class="form-control" [(ngModel)]="newMovie.theatreName" name="theatreName" placeholder="Theatre Name" required />
+          </div>
+          <div class="col-md-6 mb-2">
+            <input class="form-control" type="number" [(ngModel)]="newMovie.totalTickets" name="totalTickets" placeholder="Total Tickets" required />
+          </div>
+          <div class="col-md-6 mb-2">
+            <button type="submit" class="btn btn-success w-100" [disabled]="loading">Add Movie</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <h5 class="my-3">Movie List</h5>
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let m of movies">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ m.movieName }}</h5>
+          <p class="card-text">Theatre: {{ m.theatreName }}</p>
+          <p class="card-text">Available: {{ m.availableTickets }} / {{ m.totalTickets }}</p>
+          <p class="card-text"><span class="badge" [ngClass]="m.status === 'SOLD OUT' ? 'bg-danger' : m.status === 'BOOK ASAP' ? 'bg-warning' : 'bg-success'">{{ m.status }}</span></p>
+          <button class="btn btn-sm btn-warning" (click)="selectMovie(m)">Update Status</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteMovie(m.movieName, m.theatreName)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="selectedMovie" class="card mt-4">
+    <div class="card-body">
+      <h5>Update Status: {{ selectedMovie.movieName }}</h5>
+      <div class="mb-3">
+        <select class="form-select" [(ngModel)]="manualStatus">
+          <option value="AVAILABLE">AVAILABLE</option>
+          <option value="BOOK ASAP">BOOK ASAP</option>
+          <option value="SOLD OUT">SOLD OUT</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" (click)="updateStatus()">Save</button>
+      <button class="btn btn-secondary ms-2" (click)="selectedMovie = null">Cancel</button>
+    </div>
+  </div>
+</div>

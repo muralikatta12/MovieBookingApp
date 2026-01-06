@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System;
 
 namespace Backend.Models;
 
@@ -20,4 +21,7 @@ public  class Ticket
     public string SeatNumbers {get;set;} = string.Empty;
     [Required]
     public string UserLoginId {get;set;} = string.Empty;
+
+    // Date and time when the ticket was booked
+    public DateTime DateBooked { get; set; } = DateTime.UtcNow;
 }

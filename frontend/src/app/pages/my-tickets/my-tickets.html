@@ -1,0 +1,19 @@
+<div class="container mt-5">
+  <h2 class="mb-4">🎟️ My Tickets</h2>
+  <div *ngIf="loading" class="alert alert-info">Loading tickets...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+  <div *ngIf="!loading && tickets.length === 0" class="alert alert-warning">No tickets booked yet.</div>
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let t of tickets">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ t.movieName }}</h5>
+          <p class="card-text"><strong>Theatre:</strong> {{ t.theatreName }}</p>
+          <p class="card-text"><strong>Tickets:</strong> {{ t.numberOfTickets }}</p>
+          <p class="card-text"><strong>Seats:</strong> {{ t.seatNumbers }}</p>
+          <p class="card-text"><small>Booked: {{ t.dateBooked | date:'short' }}</small></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

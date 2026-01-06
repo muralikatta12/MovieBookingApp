@@ -77,8 +77,8 @@ public class AuthController : ControllerBase
             message = "Login successful",
             token = token,
             role = user.Role,
-            loginId =  user.LoginId
-
+            loginId = user.LoginId,
+            firstName = user.FirstName
         });
 
     }

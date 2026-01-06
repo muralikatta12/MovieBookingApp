@@ -9,5 +9,6 @@ public class Movie
 
     public int AvailableTickets {get;set;}
 
-    public string Status {get;set;} = "Available";
+    // Status values: "AVAILABLE", "BOOK ASAP", "SOLD OUT"
+    public string Status {get;set;} = "AVAILABLE";
 }
