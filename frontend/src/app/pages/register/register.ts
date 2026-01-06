@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
@@ -10,6 +10,7 @@ import { AuthService } from '../../services/auth';
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './register.html',
   styleUrls: ['./register.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Register {
   form = {
@@ -34,17 +35,17 @@ export class Register {
     if (!this.validate()) return;
 
     this.loading = true;
-    this.authService.register(this.form).subscribe(
-      response => {
+    this.authService.register(this.form).subscribe({
+      next: () => {
         this.loading = false;
         this.success = 'Registration successful! Redirecting to login...';
         setTimeout(() => this.router.navigate(['/login']), 2000);
       },
-      err => {
+      error: (err) => {
         this.loading = false;
         this.error = err.error?.message || 'Registration failed';
       }
-    );
+    });
   }
 
   validate(): boolean {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -10,6 +10,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './change-password.html',
   styleUrls: ['./change-password.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ChangePassword {
   form = { oldPassword: '', newPassword: '', confirmPassword: '' };
@@ -43,16 +44,16 @@ export class ChangePassword {
       'http://localhost:5255/api/v1.0/moviebooking/change-password',
       { oldPassword: this.form.oldPassword, newPassword: this.form.newPassword },
       { headers }
-    ).subscribe(
-      () => {
+    ).subscribe({
+      next: () => {
         this.loading = false;
         this.success = 'Password changed successfully!';
         this.form = { oldPassword: '', newPassword: '', confirmPassword: '' };
       },
-      err => {
+      error: (err) => {
         this.loading = false;
         this.error = err.error?.message || 'Failed to change password';
       }
-    );
+    });
   }
 }

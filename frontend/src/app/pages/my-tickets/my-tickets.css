@@ -1,0 +1,18 @@
+.ticket-card {
+  border-left: 4px solid #007bff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ticket-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 123, 255, 0.2) !important;
+}
+
+.ticket-card .badge {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.card-header {
+  border-radius: 0.25rem 0.25rem 0 0;
+}

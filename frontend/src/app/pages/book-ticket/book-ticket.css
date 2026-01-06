@@ -1,0 +1,207 @@
+/* Seat Selection Styles */
+
+.screen-label {
+  display: block;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  border-radius: 0.5rem;
+}
+
+.seat-container {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  border: 2px solid #dee2e6;
+}
+
+.seat-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+.row-label {
+  width: 30px;
+  text-align: center;
+  font-weight: bold;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.seats {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex: 1;
+}
+
+.seat {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #ccc;
+  border-radius: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.seat.available {
+  background-color: #28a745;
+  color: white;
+  border-color: #28a745;
+}
+
+.seat.available:hover {
+  background-color: #218838;
+  border-color: #218838;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.seat.selected {
+  background-color: #007bff;
+  color: white;
+  border-color: #0056b3;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.seat.selected:hover {
+  background-color: #0056b3;
+  border-color: #003d82;
+}
+
+.seat.booked {
+  background-color: #dc3545;
+  color: white;
+  border-color: #dc3545;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.seat.booked:hover {
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.seat-sample {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border-radius: 0.3rem;
+  border: 1px solid #ccc;
+}
+
+.available-sample {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.selected-sample {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.booked-sample {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  opacity: 0.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .seat {
+    width: 30px;
+    height: 30px;
+    font-size: 0.7rem;
+  }
+
+  .row-label {
+    width: 25px;
+    font-size: 0.8rem;
+  }
+
+  .seat-row {
+    gap: 0.3rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .seats {
+    gap: 0.3rem;
+  }
+
+  .legend {
+    gap: 1rem;
+  }
+
+  .legend-item {
+    font-size: 0.8rem;
+  }
+
+  .seat-sample {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Card Styling */
+.card {
+  border: none;
+  border-radius: 0.5rem;
+}
+
+.card-header {
+  border-radius: 0.5rem 0.5rem 0 0;
+  padding: 1.5rem;
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+/* Button Styling */
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.btn-lg:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Alert Styling */
+.alert {
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}

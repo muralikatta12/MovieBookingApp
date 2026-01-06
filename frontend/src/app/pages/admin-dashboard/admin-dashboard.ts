@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -10,6 +10,7 @@ import { MovieService } from '../../services/movie.service';
   imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './admin-dashboard.html',
   styleUrls: ['./admin-dashboard.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AdminDashboard implements OnInit {
   movies: any[] = [];
@@ -20,15 +21,35 @@ export class AdminDashboard implements OnInit {
   error = '';
   success = '';
   loading = false;
+  initialLoad = true;
+  refreshing = false;
 
   constructor(private movieService: MovieService) {}
 
   ngOnInit(): void {
-    this.load();
+    // Initial load without spinner
+    this.movieService.getAll().subscribe({
+      next: (m) => {
+        this.movies = m;
+        this.initialLoad = false;
+      },
+      error: () => {
+        this.initialLoad = false;
+      }
+    });
   }
 
   load(): void {
-    this.movieService.getAll().subscribe(m => (this.movies = m));
+    this.loading = true;
+    this.movieService.getAll().subscribe({
+      next: (m) => {
+        this.movies = m;
+        this.loading = false;
+      },
+      error: () => {
+        this.loading = false;
+      }
+    });
   }
 
   addMovie(): void {
@@ -47,30 +68,34 @@ export class AdminDashboard implements OnInit {
       totalTickets: this.newMovie.totalTickets,
       availableTickets: this.newMovie.totalTickets,
       status: 'AVAILABLE'
-    }).subscribe(
-      () => {
+    }).subscribe({
+      next: () => {
         this.loading = false;
         this.success = 'Movie added!';
         this.showAddMovie = false;
         this.newMovie = { movieName: '', theatreName: '', totalTickets: 0, availableTickets: 0 };
-        this.load();
+        setTimeout(() => this.load(), 300);
       },
-      err => {
+      error: (err) => {
         this.loading = false;
         this.error = err.error?.message || 'Failed to add movie';
       }
-    );
+    });
   }
 
   deleteMovie(movieName: string, theatreName: string): void {
     if (!confirm('Delete movie?')) return;
-    this.movieService.delete(movieName, theatreName).subscribe(
-      () => {
+    this.loading = true;
+    this.movieService.delete(movieName, theatreName).subscribe({
+      next: () => {
         this.success = 'Movie deleted!';
-        this.load();
+        setTimeout(() => this.load(), 300);
       },
-      err => (this.error = err.error?.message || 'Delete failed')
-    );
+      error: (err) => {
+        this.loading = false;
+        this.error = err.error?.message || 'Delete failed';
+      }
+    });
   }
 
   selectMovie(m: any): void {
@@ -80,22 +105,30 @@ export class AdminDashboard implements OnInit {
 
   updateStatus(): void {
     if (!this.selectedMovie || !this.manualStatus) return;
+    this.loading = true;
     this.movieService
       .manualStatus(this.selectedMovie.movieName, this.selectedMovie.theatreName, this.manualStatus)
-      .subscribe(
-        () => {
+      .subscribe({
+        next: () => {
           this.success = 'Status updated!';
           this.selectedMovie = null;
-          this.load();
+          setTimeout(() => this.load(), 300);
         },
-        err => (this.error = err.error?.message || 'Update failed')
-      );
+        error: (err) => {
+          this.loading = false;
+          this.error = err.error?.message || 'Update failed';
+        }
+      });
   }
 
   refreshAvailability(): void {
-    this.movies.forEach(m => {
-      this.movieService.updateStatus(m.movieName, m.theatreName).subscribe();
+    this.refreshing = true;
+    const promises = this.movies.map(m =>
+      this.movieService.updateStatus(m.movieName, m.theatreName).toPromise()
+    );
+    Promise.all(promises).then(() => {
+      this.refreshing = false;
+      setTimeout(() => this.load(), 300);
     });
-    setTimeout(() => this.load(), 500);
   }
 }

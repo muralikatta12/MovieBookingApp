@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MovieService } from '../../services/movie.service';
@@ -10,15 +10,25 @@ import { AuthService } from '../../services/auth';
   imports: [CommonModule, RouterModule],
   templateUrl: './home.html',
   styleUrls: ['./home.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Home implements OnInit {
   movies: any[] = [];
   isLoggedIn = false;
+  loading = false;
 
   constructor(private movieService: MovieService, public authService: AuthService) {}
 
   ngOnInit(): void {
     this.isLoggedIn = this.authService.isLoggedIn;
-    this.movieService.getAll().subscribe(m => (this.movies = m.slice(0, 6)));
+    // Load without showing spinner
+    this.movieService.getAll().subscribe({
+      next: (m) => {
+        this.movies = m.slice(0, 6);
+      },
+      error: () => {
+        // Silent fail
+      }
+    });
   }
 }
