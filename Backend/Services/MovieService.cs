@@ -72,12 +72,18 @@ public class MovieService : IMovieService
     {
         var movie = await _context.Movies.FirstOrDefaultAsync(m => m.MovieName == movieName  && m.TheatreName == theatreName);
 
-        if(movie != null && (newStatus == "SOLD OUT" || newStatus == "BOOK ASAP" || newStatus == "AVAILABLE"))
+        if(movie != null && (newStatus == "SOLD OUT" || newStatus == "BOOK ASAP" || newStatus == "AVAILABLE" || newStatus == "NO AVAILABLE"))
         {
            movie.Status = newStatus;
            await _context.SaveChangesAsync();
 
-    }
-}
+       }
 
+    }
+
+    public async Task<Movie?> SearchMovieByNameAndTheatreAsync(string movieName, string theatreName)
+    {
+        var movie = await _context.Movies.FirstOrDefaultAsync(m => m.MovieName == movieName && m.TheatreName == theatreName);
+        return movie;
+    }
 }

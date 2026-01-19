@@ -1,17 +1,71 @@
-<div class="container mt-4">
-	<div class="d-flex mb-3">
-		<input class="form-control me-2" placeholder="Search movies..." [(ngModel)]="searchText" />
-		<button class="btn btn-primary" (click)="search()">Search</button>
+<div class="container mt-5 mb-5">
+	<h2 class="mb-4">🎬 Now Showing</h2>
+	
+	<div class="row mb-4">
+		<div class="col-md-8">
+			<div class="input-group">
+				<input
+					class="form-control form-control-lg"
+					placeholder="Search movies by name..."
+					[(ngModel)]="searchText"
+					(keyup.enter)="search()"
+					[disabled]="!!(initialLoad$ | async) || !!(loading$ | async)"
+				/>
+				<button class="btn btn-primary btn-lg" (click)="search()" [disabled]="!!(initialLoad$ | async) || !!(loading$ | async)">
+					<span *ngIf="!(loading$ | async)">🔍 Search</span>
+					<span *ngIf="loading$ | async"><span class="spinner-border spinner-border-sm me-2"></span>Searching...</span>
+				</button>
+				<button class="btn btn-outline-secondary btn-lg" (click)="load()" [disabled]="!!(initialLoad$ | async) || !!(loading$ | async)">Clear</button>
+			</div>
+		</div>
 	</div>
 
-	<div class="row">
-		<div class="col-md-4" *ngFor="let m of movies">
-			<div class="card mb-3">
-				<div class="card-body">
-					<h5 class="card-title">{{ m.movieName }}</h5>
-					<p class="card-text">Theatre: {{ m.theatreName }}</p>
-					<p class="card-text">Available: {{ m.availableTickets }} | Status: {{ m.status }}</p>
-					<a class="btn btn-sm btn-success" [routerLink]="['/book', m.movieName, m.theatreName]">Book Now</a>
+	<div *ngIf="initialLoad$ | async" class="text-center py-5">
+		<div class="spinner-border text-primary" role="status">
+			<span class="visually-hidden">Loading...</span>
+		</div>
+		<p class="mt-3">Loading movies...</p>
+	</div>
+
+	<div *ngIf="(!(initialLoad$ | async)) && (loading$ | async)" class="alert alert-info alert-dismissible" role="alert">
+		<span class="spinner-border spinner-border-sm me-2"></span>
+		Searching movies...
+	</div>
+
+	<div *ngIf="(errorMessage$ | async) as errorMsg" class="alert alert-danger alert-dismissible fade show" role="alert">
+		{{ errorMsg }}
+		<button type="button" class="btn-close" (click)="errorMessage$.next('')"></button>
+	</div>
+
+	<div *ngIf="(!(initialLoad$ | async)) && (!(loading$ | async)) && (movies$ | async)?.length === 0" class="alert alert-info" role="alert">
+		<h4 class="alert-heading">No movies found!</h4>
+		<p>Try searching with different keywords or check back later.</p>
+	</div>
+
+	<div class="row" *ngIf="(!(initialLoad$ | async)) && (!(loading$ | async)) && (movies$ | async) as movies">
+		<div class="col-lg-4 col-md-6 mb-4" *ngFor="let m of movies">
+			<div class="card movie-card h-100 shadow-sm">
+				<div class="card-body d-flex flex-column">
+					<h5 class="card-title text-primary">{{ m.movieName }}</h5>
+					<p class="card-text text-muted mb-2">
+						<strong>📍 Theatre:</strong> {{ m.theatreName }}
+					</p>
+					<p class="card-text mb-3">
+						<strong>🎫 Available:</strong> <span class="text-success fw-bold">{{ m.availableTickets }}</span> / {{ m.totalTickets }}
+					</p>
+					<div class="mb-3">
+						<span class="badge" [ngClass]="m.status === 'SOLD OUT' ? 'bg-danger' : m.status === 'BOOK ASAP' ? 'bg-warning text-dark' : 'bg-success'">
+							{{ m.status }}
+						</span>
+					</div>
+					<a
+						class="btn btn-sm btn-primary mt-auto"
+						[routerLink]="['/book', m.movieName, m.theatreName]"
+						[class.disabled]="m.status === 'SOLD OUT'"
+						[attr.disabled]="m.status === 'SOLD OUT' ? true : null"
+					>
+						🎟️ Book Now
+					</a>
 				</div>
 			</div>
 		</div>

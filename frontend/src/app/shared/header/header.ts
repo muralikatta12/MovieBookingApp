@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-header',
@@ -10,19 +12,27 @@ import { AuthService } from '../../services/auth';
   templateUrl: './header.html',
   styleUrls: ['./header.css']
 })
-export class HeaderComponent implements OnInit {
+export class HeaderComponent implements OnInit, OnDestroy {
   isLoggedIn = false;
   isAdmin = false;
   currentUser: any = null;
+  private destroy$ = new Subject<void>();
 
   constructor(public authService: AuthService) {}
 
   ngOnInit(): void {
-    this.authService.currentUser.subscribe((user: any) => {
-      this.currentUser = user;
-      this.isLoggedIn = this.authService.isLoggedIn;
-      this.isAdmin = this.authService.isAdmin;
-    });
+    this.authService.currentUser
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((user: any) => {
+        this.currentUser = user;
+        this.isLoggedIn = this.authService.isLoggedIn;
+        this.isAdmin = this.authService.isAdmin;
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   logout(): void {

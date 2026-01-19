@@ -6,10 +6,19 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-// using Microsoft.OpenApi.Models; (removed to avoid build issues with OpenApi assembly on this environment)
 
-// Swagger/OpenAPI types removed from direct using to avoid package namespace issues
 var builder = WebApplication.CreateBuilder(args);
+
+// =======================
+// 0. Logging Configuration
+// =======================
+builder.Services.AddLogging(config =>
+{
+    config.ClearProviders();
+    config.AddConsole();
+    config.AddDebug();
+    config.SetMinimumLevel(LogLevel.Information);
+});
 
 // =======================
 // 1. Add Services to DI
@@ -77,17 +86,22 @@ var app = builder.Build();
 // 5. Middleware Pipeline
 // =======================
 
-
 app.UseMiddleware<GlobalExceptionMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Movie Booking App API V1");
-        c.RoutePrefix = string.Empty; // Swagger at root URL: http://localhost:xxxx/
+        c.RoutePrefix = string.Empty; // Swagger at root URL: http://localhost:5255/
     });
 }
+
+var logger = app.Services.GetRequiredService<ILogger<Program>>();
+logger.LogInformation("Application starting up...");
+logger.LogInformation($"Database: {builder.Configuration.GetConnectionString("DefaultConnection")}");
+logger.LogInformation("CORS enabled for: http://localhost:4200, http://localhost:3000");
 
 app.UseCors("AllowFrontend");
 
@@ -96,4 +110,5 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+logger.LogInformation("Application started successfully");
 app.Run();

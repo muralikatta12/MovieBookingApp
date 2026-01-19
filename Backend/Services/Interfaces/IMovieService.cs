@@ -14,4 +14,6 @@ public interface IMovieService
     Task UpdateMovieStatusAsync(string movieName, string theatreName);
 
     Task ManuallyUpdateStatusAsync(string movieName,string theatreName,string newStatus);
+
+    Task<Movie?> SearchMovieByNameAndTheatreAsync(string movieName, string theatreName);
 }

@@ -1,24 +1,101 @@
-<div class="container mt-5">
+<div class="container mt-5 mb-5">
   <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card">
-        <div class="card-header bg-primary text-white">
-          <h5 class="mb-0">Select Your Seats - {{ movieName }} @ {{ theatreName }}</h5>
+    <div class="col-lg-8">
+      <div class="card shadow-lg">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+          <div>
+            <h4 class="mb-0">🎬 Select Your Seats</h4>
+            <p class="mb-0 mt-2 text-light">{{ movieName }} @ {{ theatreName }}</p>
+          </div>
+          <button class="btn btn-outline-light btn-sm" (click)="goBack()">← Back</button>
         </div>
         <div class="card-body">
-          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
-          <div *ngIf="success" class="alert alert-success">{{ success }}</div>
-          <form (ngSubmit)="book()">
-            <div class="mb-3">
-              <label class="form-label">No. of Tickets</label>
-              <input class="form-control" type="number" [(ngModel)]="form.numberOfTickets" name="numberOfTickets" min="1" max="10" required />
+          <!-- Error/Success Messages -->
+          <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ error }}
+            <button type="button" class="btn-close" (click)="error = ''"></button>
+          </div>
+          <div *ngIf="success" class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ success }}
+            <button type="button" class="btn-close" (click)="success = ''"></button>
+          </div>
+
+          <!-- Number of Tickets Selection -->
+          <div class="mb-4">
+            <label class="form-label fw-bold">Number of Tickets</label>
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="numberOfTickets"
+              min="1"
+              max="10"
+              (change)="generateSeats()"
+            />
+          </div>
+
+          <!-- Screen -->
+          <div class="text-center mb-4">
+            <div class="screen-label">🎥 SCREEN 🎥</div>
+          </div>
+
+          <!-- Seat Grid -->
+          <div class="seat-container mb-4">
+            <div *ngFor="let row of rows" class="seat-row">
+              <span class="row-label">{{ row }}</span>
+              <div class="seats">
+                <div
+                  *ngFor="let seat of getSeatsByRow(row)"
+                  (click)="toggleSeat(seat)"
+                  class="seat"
+                  [ngClass]="{
+                    'selected': seat.selected,
+                    'booked': seat.booked,
+                    'available': !seat.booked && !seat.selected
+                  }"
+                  [title]="seat.booked ? 'Booked' : 'Available'"
+                >
+                  {{ seat.number }}
+                </div>
+              </div>
+              <span class="row-label">{{ row }}</span>
             </div>
-            <div class="mb-3">
-              <label class="form-label">Seat Numbers (comma-separated)</label>
-              <input class="form-control" [(ngModel)]="form.seatNumbers" name="seatNumbers" placeholder="e.g. A1,A2,A3" required />
+          </div>
+
+          <!-- Legend -->
+          <div class="legend mb-4">
+            <div class="legend-item">
+              <span class="seat available-sample"></span>
+              <span>Available</span>
             </div>
-            <button type="submit" class="btn btn-success w-100" [disabled]="loading">{{ loading ? 'Booking...' : 'Confirm Booking' }}</button>
-          </form>
+            <div class="legend-item">
+              <span class="seat selected-sample"></span>
+              <span>Selected</span>
+            </div>
+            <div class="legend-item">
+              <span class="seat booked-sample"></span>
+              <span>Booked</span>
+            </div>
+          </div>
+
+          <!-- Selected Seats Display -->
+          <div class="mb-4">
+            <h6 class="fw-bold">Selected Seats: <span class="text-primary">{{ selectedSeats.join(', ') || 'None' }}</span></h6>
+            <p class="text-muted">Total: {{ selectedSeats.length }} / {{ numberOfTickets }}</p>
+          </div>
+
+          <!-- Booking Button -->
+          <button
+            type="button"
+            class="btn btn-primary btn-lg w-100"
+            (click)="book()"
+            [disabled]="(loading$ | async) || selectedSeats.length !== numberOfTickets"
+          >
+            <span *ngIf="!(loading$ | async)">Confirm Booking</span>
+            <span *ngIf="loading$ | async">
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Booking...
+            </span>
+          </button>
         </div>
       </div>
     </div>

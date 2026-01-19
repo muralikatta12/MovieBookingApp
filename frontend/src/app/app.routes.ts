@@ -1,22 +1,46 @@
 import { Routes } from '@angular/router';
-import { Home } from './pages/home/home';
-import { Register } from './pages/register/register';
-import { Login } from './pages/login/login';
-import { MoviesList } from './pages/movies-list/movies-list';
-import { BookTicket } from './pages/book-ticket/book-ticket';
-import { MyTickets } from './pages/my-tickets/my-tickets';
-import { AdminDashboard } from './pages/admin-dashboard/admin-dashboard';
-import { ChangePassword } from './pages/change-password/change-password';
 import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
-  { path: '', component: Home },
-  { path: 'register', component: Register },
-  { path: 'login', component: Login },
-  { path: 'movies', component: MoviesList, canActivate: [authGuard] },
-  { path: 'book/:movieName/:theatreName', component: BookTicket, canActivate: [authGuard] },
-  { path: 'my-tickets', component: MyTickets, canActivate: [authGuard] },
-  { path: 'admin', component: AdminDashboard, canActivate: [authGuard] },
-  { path: 'change-password', component: ChangePassword, canActivate: [authGuard] },
-  { path: '**', redirectTo: '' }
+  {
+    path: '',
+    loadComponent: () => import('./pages/home/home').then(m => m.Home)
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./pages/register/register').then(m => m.Register)
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login').then(m => m.Login)
+  },
+  {
+    path: 'movies',
+    loadComponent: () => import('./pages/movies-list/movies-list').then(m => m.MoviesList),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'book/:movieName/:theatreName',
+    loadComponent: () => import('./pages/book-ticket/book-ticket').then(m => m.BookTicket),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'my-tickets',
+    loadComponent: () => import('./pages/my-tickets/my-tickets').then(m => m.MyTickets),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'admin',
+    loadComponent: () => import('./pages/admin-dashboard/admin-dashboard').then(m => m.AdminDashboard),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'change-password',
+    loadComponent: () => import('./pages/change-password/change-password').then(m => m.ChangePassword),
+    canActivate: [authGuard]
+  },
+  {
+    path: '**',
+    redirectTo: ''
+  }
 ];

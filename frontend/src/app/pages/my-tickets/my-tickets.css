@@ -1,0 +1,237 @@
+/* My Tickets Page Styles */
+
+.ticket-card {
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ticket-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  border-color: #667eea;
+}
+
+.ticket-card .card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  padding: 1.25rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.ticket-card .card-header h5 {
+  color: white;
+  font-weight: 700;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.ticket-card .card-body {
+  padding: 1.5rem;
+}
+
+.ticket-card .card-text {
+  color: #4b5563;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.ticket-card strong {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.ticket-card .badge {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ticket-card .bg-info {
+  background-color: #06b6d4 !important;
+}
+
+.ticket-card .bg-secondary {
+  background-color: #6b7280 !important;
+}
+
+.ticket-card .border-top {
+  border-top: 1px solid #e5e7eb;
+}
+
+.ticket-card small {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+/* Page Header */
+h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.5s ease;
+}
+
+h4 {
+  color: #1f2937;
+  font-weight: 700;
+  animation: slideInUp 0.5s ease;
+}
+
+/* Loading State */
+.spinner-border {
+  color: #667eea;
+  animation: spin 1s linear infinite;
+}
+
+.text-center p {
+  color: #6b7280;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Alerts */
+.alert {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  border-left: 4px solid;
+  animation: slideIn 0.3s ease;
+}
+
+.alert-info {
+  background-color: #eff6ff;
+  color: #0c4a6e;
+  border-left-color: #667eea;
+}
+
+.alert-info .alert-heading {
+  color: #0369a1;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.alert-info p {
+  margin-bottom: 0.5rem;
+  color: #0369a1;
+}
+
+.alert-info .alert-link {
+  color: #667eea;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.alert-info .alert-link:hover {
+  text-decoration: underline;
+  color: #5568d3;
+}
+
+.alert-danger {
+  background-color: #fef2f2;
+  color: #7f1d1d;
+  border-left-color: #ef4444;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h4 {
+    font-size: 1.1rem;
+  }
+
+  .ticket-card {
+    margin-bottom: 1rem;
+  }
+
+  .ticket-card .card-body {
+    padding: 1rem;
+  }
+
+  .ticket-card .card-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .ticket-card {
+    margin-bottom: 0.75rem;
+  }
+
+  .ticket-card .card-body {
+    padding: 0.75rem;
+  }
+
+  .ticket-card .card-text {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .ticket-card .badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+  }
+
+  .badge {
+    display: inline-block;
+  }
+}

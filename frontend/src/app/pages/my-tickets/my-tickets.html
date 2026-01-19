@@ -1,17 +1,55 @@
-<div class="container mt-5">
-  <h2 class="mb-4">🎟️ My Tickets</h2>
-  <div *ngIf="loading" class="alert alert-info">Loading tickets...</div>
-  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
-  <div *ngIf="!loading && tickets.length === 0" class="alert alert-warning">No tickets booked yet.</div>
-  <div class="row">
-    <div class="col-md-4 mb-3" *ngFor="let t of tickets">
-      <div class="card">
+<div class="container mt-5 mb-5">
+  <h2 class="mb-4">🎟️ My Booked Tickets</h2>
+
+  <div *ngIf="loading$ | async" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-3">Loading your tickets...</p>
+  </div>
+
+  <div *ngIf="(error$ | async); then errorBlock"></div>
+  <ng-template #errorBlock>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      {{ error$ | async }}
+      <button type="button" class="btn-close" (click)="error$.next('')"></button>
+    </div>
+  </ng-template>
+
+  <div *ngIf="(!(loading$ | async)) && (tickets$ | async)?.length === 0" class="alert alert-info" role="alert">
+    <h4 class="alert-heading">No tickets booked yet!</h4>
+    <p>Visit the movies page to book your first ticket.</p>
+    <hr />
+    <p class="mb-0"><a routerLink="/movies" class="alert-link">Browse available movies</a></p>
+  </div>
+
+  <div class="row" *ngIf="(!(loading$ | async)) && (tickets$ | async) as tickets">
+    <div *ngIf="tickets.length > 0" class="w-100">
+      <h4 class="mb-3">📋 Your Bookings ({{ tickets.length }})</h4>
+    </div>
+    <div class="col-lg-4 col-md-6 mb-4" *ngFor="let t of tickets">
+      <div class="card ticket-card h-100 shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">🎬 {{ t.movieName }}</h5>
+        </div>
         <div class="card-body">
-          <h5 class="card-title">{{ t.movieName }}</h5>
-          <p class="card-text"><strong>Theatre:</strong> {{ t.theatreName }}</p>
-          <p class="card-text"><strong>Tickets:</strong> {{ t.numberOfTickets }}</p>
-          <p class="card-text"><strong>Seats:</strong> {{ t.seatNumbers }}</p>
-          <p class="card-text"><small>Booked: {{ t.dateBooked | date:'short' }}</small></p>
+          <p class="card-text mb-2">
+            <strong>📍 Theatre:</strong> {{ t.theatreName }}
+          </p>
+          <p class="card-text mb-2">
+            <strong>🎫 Tickets:</strong> <span class="badge bg-info">{{ t.numberOfTickets }}</span>
+          </p>
+          <p class="card-text mb-3">
+            <strong>💺 Seats:</strong>
+            <br />
+            <span class="badge bg-secondary">{{ t.seatNumbers }}</span>
+          </p>
+          <div class="border-top pt-3">
+            <small class="text-muted">
+              <strong>📅 Booked on:</strong><br />
+              {{ t.dateBooked | date: 'medium' }}
+            </small>
+          </div>
         </div>
       </div>
     </div>
