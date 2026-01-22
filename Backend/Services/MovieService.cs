@@ -24,6 +24,28 @@ public class MovieService : IMovieService
         return await _context.Movies.Where(m=> m.MovieName.Contains(movieName,System.StringComparison.OrdinalIgnoreCase)).ToListAsync();
     }
 
+    public async Task<List<Movie>> SearchMoviesAdvancedAsync(string? movieName, string? theatreName, string? status)
+    {
+        var query = _context.Movies.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(movieName))
+        {
+            query = query.Where(m => m.MovieName.Contains(movieName, System.StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (!string.IsNullOrWhiteSpace(theatreName))
+        {
+            query = query.Where(m => m.TheatreName.Contains(theatreName, System.StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            query = query.Where(m => m.Status.Contains(status, System.StringComparison.OrdinalIgnoreCase));
+        }
+
+        return await query.ToListAsync();
+    }
+
     public async Task<Movie>AddMovieAsync(Movie movie)
     {
         movie.AvailableTickets =  movie.TotalTickets;

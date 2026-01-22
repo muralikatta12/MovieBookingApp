@@ -37,6 +37,26 @@ public class MoviesController : ControllerBase
         }
     }
 
+    [HttpGet("movies/search")]
+    public async Task<IActionResult> SearchMovies(
+        [FromQuery] string? movieName = null,
+        [FromQuery] string? theatreName = null,
+        [FromQuery] string? status = null)
+    {
+        try
+        {
+            _logger.LogInformation($"SearchMovies called with filters - movieName: {movieName}, theatreName: {theatreName}, status: {status}");
+            var movies = await _movieService.SearchMoviesAdvancedAsync(movieName, theatreName, status);
+            _logger.LogInformation($"Search returned {movies.Count} movies");
+            return Ok(movies);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error searching movies");
+            return StatusCode(500, new { message = "Error searching movies", error = ex.Message });
+        }
+    }
+
     [HttpGet("movies/search/{movieName}")]
     public async Task<IActionResult> SearchMovie(string movieName)
     {
@@ -56,6 +76,29 @@ public class MoviesController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, $"Error searching movies with name: {movieName}");
+            return StatusCode(500, new { message = "Error searching movies", error = ex.Message });
+        }
+    }
+
+    [HttpGet("movies/search-advanced")]
+    public async Task<IActionResult> SearchMoviesAdvanced([FromQuery] string? movieName, [FromQuery] string? theatreName, [FromQuery] string? status)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(movieName) && string.IsNullOrWhiteSpace(theatreName) && string.IsNullOrWhiteSpace(status))
+            {
+                _logger.LogWarning("SearchMoviesAdvanced called with no search parameters");
+                return BadRequest(new { message = "At least one search parameter is required" });
+            }
+
+            _logger.LogInformation($"SearchMoviesAdvanced called with - movieName: {movieName}, theatreName: {theatreName}, status: {status}");
+            var movies = await _movieService.SearchMoviesAdvancedAsync(movieName, theatreName, status);
+            _logger.LogInformation($"Advanced search returned {movies.Count} movies");
+            return Ok(movies);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error in advanced movie search");
             return StatusCode(500, new { message = "Error searching movies", error = ex.Message });
         }
     }

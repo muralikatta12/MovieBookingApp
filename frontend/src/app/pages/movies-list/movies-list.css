@@ -1,340 +1,255 @@
-/* Movies List Page Styles */
-
+/* Page Header */
 .page-header {
-  margin-bottom: 2.5rem;
-  animation: fadeInDown 0.5s ease;
+    margin-bottom: 2rem;
 }
 
-.page-header h2 {
-  font-size: 2rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
 }
 
-/* Search Bar */
-.search-container {
-  margin-bottom: 2rem;
-  animation: fadeInUp 0.6s ease 0.1s backwards;
+/* Search Section */
+.search-section {
+    margin-bottom: 2rem;
+    display: block;
 }
 
-.input-group {
-  gap: 0.75rem;
-  background: white;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+.search-wrapper {
+    display: flex;
+    gap: 0.75rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
 }
 
-.input-group .form-control {
-  border: 2px solid #e5e7eb;
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
-  transition: all 0.3s ease;
+.search-wrapper:focus-within {
+    border-color: #667eea;
+    box-shadow: 0 2px 20px rgba(102, 126, 234, 0.2);
 }
 
-.input-group .form-control:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: #f8f9fa;
+    color: #333;
+    transition: all 0.3s ease;
 }
 
-.input-group .btn {
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  border-radius: 0.375rem;
+.search-input::placeholder {
+    color: #999;
 }
 
-/* Movie Grid */
+.search-input:focus {
+    background: white;
+    box-shadow: inset 0 0 0 2px #667eea;
+}
+
+.search-input:disabled {
+    background: #f0f0f0;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Search Buttons */
+.btn-search,
+.btn-clear {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.btn-search {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    min-width: 120px;
+    justify-content: center;
+}
+
+.btn-search:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-search:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-clear {
+    background: #f0f0f0;
+    color: #666;
+    min-width: auto;
+}
+
+.btn-clear:hover:not(:disabled) {
+    background: #e0e0e0;
+}
+
+.btn-clear:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-search.loading {
+    opacity: 0.8;
+}
+
+/* Container and Grid Alignment */
 .movies-grid {
-  animation: fadeIn 0.6s ease 0.2s backwards;
+    display: grid;
+    /* Responsive grid: 4 columns desktop, 2 tablet, 1 mobile */
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 2.5rem;
+    justify-items: center;
+    align-items: start;
+    padding: 20px 0;
+    width: 100%;
 }
 
+/* Container wrapper */
+.movies-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* The Vertical Card */
 .movie-card {
-  border: none;
-  border-radius: 0.75rem;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: white;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 12px;
+    height: 100%;
+    width: 230px;
+    /* Subtle border instead of heavy shadow */
+    border: 1px solid #f0f0f0; 
+    transition: transform 0.2s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
 }
 
 .movie-card:hover {
-  transform: translateY(-12px);
-  box-shadow: 0 16px 32px rgba(102, 126, 234, 0.2);
+    transform: translateY(-5px);
 }
 
-.movie-card-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 1.5rem;
-  color: white;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 150px;
+/* Responsive Grid for Different Screen Sizes */
+@media (max-width: 1400px) {
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
 }
 
-.movie-card-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: white;
-  margin-bottom: 0.5rem;
+@media (max-width: 1024px) {
+    .movies-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 2rem;
+    }
 }
 
-.movie-card-theatre {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0;
-}
-
-.movie-card-body {
-  padding: 1.5rem;
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.movie-info {
-  margin-bottom: 1rem;
-}
-
-.movie-info-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.95rem;
-  color: #4b5563;
-  margin-bottom: 0.5rem;
-}
-
-.movie-info-label {
-  font-weight: 600;
-  color: #1f2937;
-  min-width: 80px;
-}
-
-.movie-status {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  border-radius: 0.25rem;
-  font-weight: 600;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.status-available {
-  background-color: #d1fae5;
-  color: #065f46;
-}
-
-.status-book-asap {
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-.status-sold-out {
-  background-color: #fee2e2;
-  color: #7f1d1d;
-}
-
-.status-no-available {
-  background-color: #f3f4f6;
-  color: #4b5563;
-}
-
-.ticket-availability {
-  margin-top: 1rem;
-}
-
-.availability-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #6b7280;
-  margin-bottom: 0.5rem;
-}
-
-.availability-bar {
-  height: 6px;
-  background-color: #e5e7eb;
-  border-radius: 3px;
-  overflow: hidden;
-  margin-bottom: 0.5rem;
-}
-
-.availability-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-  border-radius: 3px;
-  transition: width 0.4s ease;
-}
-
-.availability-text {
-  font-size: 0.85rem;
-  color: #6b7280;
-  font-weight: 500;
-}
-
-.movie-actions {
-  margin-top: auto;
-  display: flex;
-  gap: 0.75rem;
-}
-
-.btn-book-now {
-  flex: 1;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  padding: 0.75rem 1rem;
-  border-radius: 0.375rem;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.btn-book-now:hover:not(:disabled) {
-  background: linear-gradient(135deg, #5568d3 0%, #6d3c8a 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
-  color: white;
-  text-decoration: none;
-}
-
-.btn-book-now:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Loading States */
-.loading-container {
-  text-align: center;
-  padding: 3rem 1rem;
-  animation: fadeIn 0.5s ease;
-}
-
-.loading-spinner {
-  width: 3rem;
-  height: 3rem;
-  color: #667eea;
-  margin: 0 auto 1rem;
-}
-
-.loading-text {
-  font-size: 1.1rem;
-  color: #6b7280;
-  font-weight: 500;
-}
-
-/* Search Alert */
-.search-alert {
-  padding: 1rem;
-  border-radius: 0.5rem;
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.search-alert-spinner {
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-.no-results-alert {
-  text-align: center;
-  padding: 2rem 1rem;
-  background: #eff6ff;
-  border-left: 4px solid #667eea;
-  border-radius: 0.5rem;
-}
-
-.no-results-alert h4 {
-  color: #0c4a6e;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-}
-
-.no-results-alert p {
-  color: #0369a1;
-  margin: 0;
-}
-
-/* Animations */
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Responsive Design */
 @media (max-width: 768px) {
-  .page-header h2 {
-    font-size: 1.5rem;
-  }
-
-  .input-group {
-    flex-direction: column;
-  }
-
-  .input-group .btn {
-    width: 100%;
-  }
-
-  .movie-card-header {
-    min-height: 120px;
-  }
-
-  .movie-actions {
-    flex-direction: column;
-  }
+    .movies-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        justify-items: center;
+    }
+    
+    .movie-card {
+        width: 90%;
+        max-width: 200px;
+    }
 }
 
 @media (max-width: 576px) {
-  .input-group {
-    padding: 0.75rem;
-  }
+    .movies-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .movie-card {
+        width: 100%;
+        max-width: 200px;
+    }
+}
 
-  .movie-card-body {
-    padding: 1rem;
-  }
+/* Poster/Icon Area */
+.movie-poster {
+    height: 200px; /* Reduced height to keep card proportional */
+    background: #fcfcff; /* Light neutral background for icons */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
 
-  .movie-info-item {
+.poster-image {
+    max-width: 70px; /* Icon-style size as seen in your screenshot */
+    height: auto;
+    object-fit: contain;
+}
+
+.poster-content {
+    font-size: 3.5rem; /* Large emoji size if no image exists */
+}
+
+/* Content & Typography */
+.card-content {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.movie-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1rem;
+    min-height: auto; /* Titles usually single line in portrait */
+}
+
+.movie-meta, .movie-tickets {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Progress Bar & Buttons */
+.ticket-progress {
+    height: 4px; /* Thin line as seen in image 3 */
+    background: #f0f0f0;
+    border-radius: 2px;
+    margin: 1rem 0;
+}
+
+.btn-book {
+    margin-top: auto; /* Pins button to bottom */
+    border-radius: 6px;
+    padding: 8px;
     font-size: 0.9rem;
-  }
+    border: none;
+    background: #f2f2f2; /* Default gray for Sold Out */
+    color: #999;
+}
 
-  .btn-book-now {
-    padding: 0.65rem 0.75rem;
-    font-size: 0.9rem;
-  }
+.btn-book:not(.disabled) {
+    background: #eef2ff;
+    color: #4f46e5;
 }

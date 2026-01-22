@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { MovieService } from '../../services/movie.service';
 import { AuthService } from '../../services/auth';
-import { Observable, BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { takeUntil, finalize } from 'rxjs/operators';
 
 @Component({
@@ -15,7 +15,7 @@ import { takeUntil, finalize } from 'rxjs/operators';
   styleUrls: ['./movies-list.css']
 })
 export class MoviesList implements OnInit, OnDestroy {
-  movies$!: Observable<any[]>;
+  movies$ = new BehaviorSubject<any[]>([]);
   searchText = '';
   loading$ = new BehaviorSubject<boolean>(false);
   initialLoad$ = new BehaviorSubject<boolean>(true);
@@ -33,13 +33,18 @@ export class MoviesList implements OnInit, OnDestroy {
       return;
     }
 
-    // Load initial data
+    // Load initial data immediately
     this.loadMovies();
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  onSearchInput(): void {
+    // Optional: Auto-search as user types (debounced search can be added here)
+    // For now, this just provides visual feedback
   }
 
   search(): void {
@@ -58,18 +63,12 @@ export class MoviesList implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (results) => {
-          this.movies$ = new Observable(observer => {
-            observer.next(results);
-            observer.complete();
-          });
+          this.movies$.next(results);
         },
         error: (err) => {
           console.error('Search error:', err);
           this.errorMessage$.next('Error searching movies. Please try again.');
-          this.movies$ = new Observable(observer => {
-            observer.next([]);
-            observer.complete();
-          });
+          this.movies$.next([]);
         }
       });
   }
@@ -90,18 +89,12 @@ export class MoviesList implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (results) => {
-          this.movies$ = new Observable(observer => {
-            observer.next(results);
-            observer.complete();
-          });
+          this.movies$.next(results);
         },
         error: (err) => {
           console.error('Load movies error:', err);
           this.errorMessage$.next('Error loading movies. Please refresh the page.');
-          this.movies$ = new Observable(observer => {
-            observer.next([]);
-            observer.complete();
-          });
+          this.movies$.next([]);
         }
       });
   }

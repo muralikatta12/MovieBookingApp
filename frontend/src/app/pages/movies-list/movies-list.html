@@ -1,73 +1,146 @@
-<div class="container mt-5 mb-5">
-	<h2 class="mb-4">🎬 Now Showing</h2>
+<div class="container-fluid px-3 px-md-5 mt-5 mb-5">
+	<!-- Page Header -->
+	<div class="page-header mb-5">
+		<h2 class="page-title fw-bold mb-2">🎬 Now Showing</h2>
+		<p class="text-muted">Browse and book your favorite movies</p>
+	</div>
 	
-	<div class="row mb-4">
-		<div class="col-md-8">
-			<div class="input-group">
-				<input
-					class="form-control form-control-lg"
-					placeholder="Search movies by name..."
-					[(ngModel)]="searchText"
-					(keyup.enter)="search()"
-					[disabled]="!!(initialLoad$ | async) || !!(loading$ | async)"
-				/>
-				<button class="btn btn-primary btn-lg" (click)="search()" [disabled]="!!(initialLoad$ | async) || !!(loading$ | async)">
-					<span *ngIf="!(loading$ | async)">🔍 Search</span>
-					<span *ngIf="loading$ | async"><span class="spinner-border spinner-border-sm me-2"></span>Searching...</span>
-				</button>
-				<button class="btn btn-outline-secondary btn-lg" (click)="load()" [disabled]="!!(initialLoad$ | async) || !!(loading$ | async)">Clear</button>
-			</div>
+	<!-- Search Bar -->
+	<div class="search-section mb-5">
+		<div class="search-wrapper">
+			<input
+				class="search-input"
+				placeholder="🔍 Search movies by name or theatre..."
+				[(ngModel)]="searchText"
+				(keyup.enter)="search()"
+				(keyup)="onSearchInput()"
+				[disabled]="!!(initialLoad$ | async) || !!(loading$ | async)"
+			/>
+			<button 
+				class="btn-search" 
+				(click)="search()" 
+				[disabled]="!!(initialLoad$ | async) || !!(loading$ | async)"
+				[class.loading]="loading$ | async"
+			>
+				<span *ngIf="!(loading$ | async)">🔍 Search</span>
+				<span *ngIf="loading$ | async"><span class="spinner-border spinner-border-sm me-2"></span>Searching...</span>
+			</button>
+			<button 
+				class="btn-clear" 
+				(click)="load()" 
+				[disabled]="!!(initialLoad$ | async) || !!(loading$ | async)"
+				*ngIf="searchText"
+			>
+				✕ Clear
+			</button>
 		</div>
 	</div>
 
+	<!-- Initial Loading State -->
 	<div *ngIf="initialLoad$ | async" class="text-center py-5">
-		<div class="spinner-border text-primary" role="status">
-			<span class="visually-hidden">Loading...</span>
+		<div class="loader">
+			<div class="spinner"></div>
 		</div>
-		<p class="mt-3">Loading movies...</p>
+		<p class="mt-4 fs-5 text-muted">Loading movies...</p>
 	</div>
 
-	<div *ngIf="(!(initialLoad$ | async)) && (loading$ | async)" class="alert alert-info alert-dismissible" role="alert">
-		<span class="spinner-border spinner-border-sm me-2"></span>
-		Searching movies...
-	</div>
-
-	<div *ngIf="(errorMessage$ | async) as errorMsg" class="alert alert-danger alert-dismissible fade show" role="alert">
+	<!-- Error Message -->
+	<div *ngIf="(errorMessage$ | async) as errorMsg" class="alert alert-danger alert-custom alert-dismissible fade show" role="alert">
+		<i class="bi bi-exclamation-circle me-2"></i>
 		{{ errorMsg }}
 		<button type="button" class="btn-close" (click)="errorMessage$.next('')"></button>
 	</div>
 
-	<div *ngIf="(!(initialLoad$ | async)) && (!(loading$ | async)) && (movies$ | async)?.length === 0" class="alert alert-info" role="alert">
-		<h4 class="alert-heading">No movies found!</h4>
-		<p>Try searching with different keywords or check back later.</p>
+	<!-- No Movies Found -->
+	<div *ngIf="(!(initialLoad$ | async)) && (!(loading$ | async)) && (movies$ | async)?.length === 0" class="alert alert-info alert-custom" role="alert">
+		<div class="text-center py-5">
+			<h4 class="alert-heading mb-3">🔍 No movies found!</h4>
+			<p class="text-muted">Try searching with different keywords or click "Clear" to view all movies.</p>
+			<button class="btn btn-primary mt-3" (click)="load()">View All Movies</button>
+		</div>
 	</div>
 
-	<div class="row" *ngIf="(!(initialLoad$ | async)) && (!(loading$ | async)) && (movies$ | async) as movies">
-		<div class="col-lg-4 col-md-6 mb-4" *ngFor="let m of movies">
-			<div class="card movie-card h-100 shadow-sm">
-				<div class="card-body d-flex flex-column">
-					<h5 class="card-title text-primary">{{ m.movieName }}</h5>
-					<p class="card-text text-muted mb-2">
-						<strong>📍 Theatre:</strong> {{ m.theatreName }}
-					</p>
-					<p class="card-text mb-3">
-						<strong>🎫 Available:</strong> <span class="text-success fw-bold">{{ m.availableTickets }}</span> / {{ m.totalTickets }}
-					</p>
-					<div class="mb-3">
-						<span class="badge" [ngClass]="m.status === 'SOLD OUT' ? 'bg-danger' : m.status === 'BOOK ASAP' ? 'bg-warning text-dark' : 'bg-success'">
-							{{ m.status }}
-						</span>
+	<!-- Movies Grid - 5 Column Layout -->
+	<div class="movies-container" *ngIf="(!(initialLoad$ | async)) && (!(loading$ | async)) && (movies$ | async) as movies">
+		<div *ngIf="movies.length > 0" class="movies-grid">
+			<div class="movie-item" *ngFor="let m of movies; let i = index">
+				<div class="movie-card" [style.animation-delay.ms]="i * 50">
+					<!-- Movie Poster -->
+					<div class="movie-poster">
+						<img 
+							*ngIf="m.imageUrl" 
+							[src]="m.imageUrl" 
+							alt="{{ m.movieName }}"
+							class="poster-image"
+						/>
+						<div *ngIf="!m.imageUrl" class="poster-content">🎬</div>
+						<div class="poster-overlay"></div>
 					</div>
-					<a
-						class="btn btn-sm btn-primary mt-auto"
-						[routerLink]="['/book', m.movieName, m.theatreName]"
-						[class.disabled]="m.status === 'SOLD OUT'"
-						[attr.disabled]="m.status === 'SOLD OUT' ? true : null"
-					>
-						🎟️ Book Now
-					</a>
+
+					<div class="card-content">
+						<!-- Movie Title -->
+						<h5 class="movie-title" [title]="m.movieName">
+							{{ m.movieName }}
+						</h5>
+						
+						<!-- Theatre -->
+						<p class="movie-meta">
+							<strong>📍</strong> {{ m.theatreName }}
+						</p>
+						
+						<!-- Tickets Available -->
+						<p class="movie-tickets">
+							<strong>🎫</strong> 
+							<span class="available">{{ m.availableTickets }}</span> / {{ m.totalTickets }}
+						</p>
+
+						<!-- Progress Bar -->
+						<div class="ticket-progress">
+							<div 
+								class="progress-bar-fill"
+								[ngClass]="{
+									'available': m.availableTickets > m.totalTickets * 0.5,
+									'limited': m.availableTickets <= m.totalTickets * 0.5 && m.availableTickets > 0,
+									'sold-out': m.availableTickets === 0
+								}"
+								[style.width.%]="(m.availableTickets / m.totalTickets) * 100"
+							></div>
+						</div>
+
+						<!-- Status Badge -->
+						<div class="status-badge">
+							<span 
+								class="badge"
+								[ngClass]="{
+									'badge-available': m.status === 'AVAILABLE',
+									'badge-limited': m.status === 'BOOK ASAP',
+									'badge-sold-out': m.status === 'SOLD OUT'
+								}"
+							>
+								{{ m.status }}
+							</span>
+						</div>
+
+						<!-- Book Button -->
+						<button
+							class="btn-book"
+							[routerLink]="['/book', m.movieName, m.theatreName]"
+							[class.disabled]="m.status === 'SOLD OUT'"
+							[disabled]="m.status === 'SOLD OUT'"
+						>
+							<span *ngIf="m.status !== 'SOLD OUT'">🎟️ Book Now</span>
+							<span *ngIf="m.status === 'SOLD OUT'">❌ Sold Out</span>
+						</button>
+					</div>
 				</div>
 			</div>
+		</div>
+
+		<!-- Movies Count -->
+		<div *ngIf="movies.length > 0" class="movies-count mt-5">
+			<p class="text-center text-muted">
+				Showing <strong>{{ movies.length }}</strong> movie(s)
+			</p>
 		</div>
 	</div>
 </div>

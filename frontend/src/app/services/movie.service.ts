@@ -39,6 +39,19 @@ export class MovieService {
     );
   }
 
+  searchAdvanced(movieName?: string, theatreName?: string, status?: string): Observable<MovieModel[]> {
+    const params: any = {};
+    if (movieName) params.movieName = movieName;
+    if (theatreName) params.theatreName = theatreName;
+    if (status) params.status = status;
+
+    return this.http.get<MovieModel[]>(`${this.baseUrl}/movies/search-advanced`, { params }).pipe(
+      timeout(10000),
+      catchError(this.handleError),
+      shareReplay(1)
+    );
+  }
+
   add(movie: MovieModel): Observable<any> {
     const headers = this.authHeader();
     return this.http.post(`${this.baseUrl}/movies/add`, movie, { headers }).pipe(

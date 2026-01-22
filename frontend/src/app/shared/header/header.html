@@ -1,5 +1,5 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-  <div class="container">
+  <div class="container-fluid">
     <a class="navbar-brand fw-bold" routerLink="/">
       🎬 MovieBookingApp
     </a>
@@ -9,37 +9,50 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav me-auto">
+      <!-- Left side navigation -->
+      <ul class="navbar-nav">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/" routerLinkActive="active">Home</a>
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            🏠 Home
+          </a>
         </li>
         <li class="nav-item" *ngIf="isLoggedIn">
-          <a class="nav-link" routerLink="/movies" routerLinkActive="active">Movies</a>
+          <a class="nav-link" routerLink="/movies" routerLinkActive="active">
+            🎬 Movies
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn">
+          <a class="nav-link" routerLink="/my-tickets" routerLinkActive="active">
+            🎟️ My Tickets
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isAdmin">
+          <a class="nav-link" routerLink="/admin" routerLinkActive="active">
+            📊 Dashboard
+          </a>
         </li>
       </ul>
 
-      <ul class="navbar-nav">
-        <li class="nav-item" *ngIf="!isLoggedIn">
-          <a class="nav-link" routerLink="/login">Login</a>
-        </li>
-        <li class="nav-item" *ngIf="!isLoggedIn">
-          <a class="nav-link btn btn-outline-light me-2" routerLink="/register">Register</a>
-        </li>
-
+      <!-- Right side navigation (ms-auto for right align) -->
+      <ul class="navbar-nav ms-auto align-items-center">
+        <!-- User info dropdown when logged in -->
         <li class="nav-item dropdown" *ngIf="isLoggedIn">
           <a class="nav-link dropdown-toggle text-light" role="button" data-bs-toggle="dropdown">
-            Hi, {{ currentUser?.loginId || 'User' }}
+            👤 Hi, {{ currentUser?.loginId || 'User' }}
           </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" routerLink="/my-tickets">My Tickets</a></li>
-            <li><a class="dropdown-item" routerLink="/change-password">Change Password</a></li>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" routerLink="/change-password">🔐 Change Password</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" (click)="logout()">Logout</a></li>
+            <li><a class="dropdown-item text-danger cursor-pointer" (click)="logout()">🚪 Logout</a></li>
           </ul>
         </li>
 
-        <li class="nav-item" *ngIf="isAdmin">
-          <a class="nav-link btn btn-warning ms-3" routerLink="/admin">Admin Dashboard</a>
+        <!-- Login/Register when not logged in -->
+        <li class="nav-item" *ngIf="!isLoggedIn">
+          <a class="nav-link" routerLink="/login">🔑 Login</a>
+        </li>
+        <li class="nav-item" *ngIf="!isLoggedIn">
+          <a class="nav-link btn btn-outline-light ms-2" routerLink="/register">📝 Register</a>
         </li>
       </ul>
     </div>

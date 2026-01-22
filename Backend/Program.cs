@@ -9,9 +9,7 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// =======================
-// 0. Logging Configuration
-// =======================
+
 builder.Services.AddLogging(config =>
 {
     config.ClearProviders();
@@ -19,10 +17,6 @@ builder.Services.AddLogging(config =>
     config.AddDebug();
     config.SetMinimumLevel(LogLevel.Information);
 });
-
-// =======================
-// 1. Add Services to DI
-// =======================
 
 // Controllers
 builder.Services.AddControllers();
@@ -46,7 +40,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:4200", "http://localhost:3000") // Angular & React
+        policy.WithOrigins("http://localhost:4200", "http://localhost:3000")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
@@ -78,7 +72,55 @@ builder.Services.AddAuthorization();
 // 4. Swagger / OpenAPI with JWT Support
 // =======================
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo 
+    { 
+        Title = "🎬 Movie Booking App API", 
+        Version = "v1.0.0",
+        License = new Microsoft.OpenApi.Models.OpenApiLicense
+        {
+            Name = "MIT License"
+        }
+    });
+
+    // 1. Define the security scheme with detailed description
+    options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = Microsoft.OpenApi.Models.SecuritySchemeType.ApiKey,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+    });
+
+    // 2. Apply the security requirement globally
+    options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+    {
+        {
+            new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+            {
+                Reference = new Microsoft.OpenApi.Models.OpenApiReference
+                {
+                    Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            new string[] {}
+        }
+    });
+
+    // 3. Exclude specific endpoints from Swagger
+    options.IgnoreObsoleteActions();
+    options.IgnoreObsoleteProperties();
+
+    // 4. Add XML comments for better documentation
+    var xmlFile = Path.Combine(AppContext.BaseDirectory, "Backend.xml");
+    if (File.Exists(xmlFile))
+    {
+        options.IncludeXmlComments(xmlFile);
+    }
+});
 
 var app = builder.Build();
 
@@ -95,6 +137,10 @@ if (app.Environment.IsDevelopment())
     {
         c.SwaggerEndpoint("/swagger/v1/swagger.json", "Movie Booking App API V1");
         c.RoutePrefix = string.Empty; // Swagger at root URL: http://localhost:5255/
+        c.DisplayOperationId();
+        c.DefaultModelsExpandDepth(2);
+        c.DefaultModelExpandDepth(2);
+        c.DocExpansion(Swashbuckle.AspNetCore.SwaggerUI.DocExpansion.List);
     });
 }
 

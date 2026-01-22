@@ -20,7 +20,9 @@ export class AdminDashboard implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   
   showAddMovie = false;
-  newMovie = { movieName: '', theatreName: '', totalTickets: 0 };
+  newMovie = { movieName: '', theatreName: '', totalTickets: 0, imageUrl: '' };
+  selectedImageFile: File | null = null;
+  imagePreview: string | null = null;
   error = '';
   success = '';
 
@@ -66,13 +68,16 @@ export class AdminDashboard implements OnInit, OnDestroy {
       theatreName: this.newMovie.theatreName,
       totalTickets: this.newMovie.totalTickets,
       availableTickets: this.newMovie.totalTickets,
-      status: 'AVAILABLE'
+      status: 'AVAILABLE',
+      imageUrl: this.newMovie.imageUrl || null
     })
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
           this.success = '✓ Movie added successfully!';
-          this.newMovie = { movieName: '', theatreName: '', totalTickets: 0 };
+          this.newMovie = { movieName: '', theatreName: '', totalTickets: 0, imageUrl: '' };
+          this.selectedImageFile = null;
+          this.imagePreview = null;
           this.showAddMovie = false;
           this.loading$.next(false);
           setTimeout(() => this.loadMovies(), 500);
@@ -105,8 +110,28 @@ export class AdminDashboard implements OnInit, OnDestroy {
 
   cancelAddMovie(): void {
     this.showAddMovie = false;
-    this.newMovie = { movieName: '', theatreName: '', totalTickets: 0 };
+    this.newMovie = { movieName: '', theatreName: '', totalTickets: 0, imageUrl: '' };
+    this.selectedImageFile = null;
+    this.imagePreview = null;
     this.error = '';
+  }
+
+  onImageSelected(event: any): void {
+    const file = event.target.files?.[0];
+    if (file) {
+      this.selectedImageFile = file;
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.imagePreview = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  removeImage(): void {
+    this.selectedImageFile = null;
+    this.imagePreview = null;
+    this.newMovie.imageUrl = '';
   }
 
   updateMovieStatus(movieName: string, theatreName: string, newStatus: string): void {
